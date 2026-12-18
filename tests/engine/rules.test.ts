@@ -26,7 +26,7 @@ const target = (id: string): ElementRef => ({
 const html = (body: string) => `data:text/html,${encodeURIComponent(`<!doctype html><title>t</title><body>${body}</body>`)}`
 
 beforeAll(async () => {
-  browser = await chromium.launch()
+  browser = await chromium.launch({ channel: 'chromium' })
   const started = await startDemoServer()
   server = started.server
   base = started.baseUrl.replace(/\/$/, '')

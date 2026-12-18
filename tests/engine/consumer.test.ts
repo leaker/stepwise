@@ -53,7 +53,7 @@ const newCase = async (name: string, steps: Step[]): Promise<TestCase> => {
 const uisOf = (id: string) => call<Ui[]>('GET', `/test-cases/${id}/uis`)
 
 beforeAll(async () => {
-  const real = await chromium.launch()
+  const real = await chromium.launch({ channel: 'chromium' })
   // The runner closes the browser it "launched" after each queue message and capture; the test keeps one.
   real.close = async () => {}
   browser = real

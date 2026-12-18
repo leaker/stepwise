@@ -54,7 +54,7 @@ async function drain(): Promise<void> {
 }
 
 beforeAll(async () => {
-  const real = await chromium.launch()
+  const real = await chromium.launch({ channel: 'chromium' })
   const newContext = real.newContext.bind(real)
   real.newContext = ((...args: Parameters<Browser['newContext']>) => {
     contextsOpened++
@@ -199,7 +199,7 @@ describe('a data-driven run', () => {
 
   /** A second browser that goes away when its second context is asked for, i.e. between pattern 1 and 2. */
   async function dyingBrowser(): Promise<Browser> {
-    const dying = await chromium.launch()
+    const dying = await chromium.launch({ channel: 'chromium' })
     const newContext = dying.newContext.bind(dying)
     let asked = 0
     dying.newContext = (async (...args: Parameters<Browser['newContext']>) => {

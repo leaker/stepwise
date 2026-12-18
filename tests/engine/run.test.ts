@@ -86,7 +86,7 @@ const V2 = { SUFFIX: '?ui=v2', EMAIL: 'demo@example.com' }
 
 beforeAll(async () => {
   ;({ server, baseUrl } = await startDemoServer())
-  browser = await chromium.launch()
+  browser = await chromium.launch({ channel: 'chromium' })
   uis = await captureAll()
 })
 afterAll(async () => {

@@ -13,7 +13,7 @@ let baseUrl: string
 
 beforeAll(async () => {
   ;({ server, baseUrl } = await startDemoServer())
-  browser = await chromium.launch()
+  browser = await chromium.launch({ channel: 'chromium' })
 })
 afterAll(async () => {
   await browser?.close()

@@ -45,7 +45,7 @@ beforeAll(async () => {
     if (path === '/links') return res.end(html(`<a id="out" href="${otherOrigin}/elsewhere">Leave</a><a id="hop" href="/redirect">Hop</a>`))
     res.end(html('<h1 id="title">Home</h1>'))
   }))
-  browser = await chromium.launch()
+  browser = await chromium.launch({ channel: 'chromium' })
 })
 afterAll(async () => {
   await browser?.close()
